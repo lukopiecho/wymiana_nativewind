@@ -1,0 +1,9 @@
+# node / expo
+node_modules/
+.expo/
+.expo-shared/
+web-build/
+dist/
+.DS_Store
+.env
+.vscode/
