@@ -1,21 +1,20 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import HomeScreen from './screens/HomeScreen';
-import AddItemScreen from './screens/AddItemScreen';
-import ItemDetailScreen from './screens/ItemDetailScreen';
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import { Image, View, Text } from "react-native";
+import LoginScreen from "./screens/LoginScreen";
+import ItemDetailsScreen from "./screens/ItemDetailsScreen";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Image
-        source={require("./assets/icons/logo.png")}
-        style={{ width: 120, height: 120, marginBottom: 20 }}
-      />
-      <Text style={{ fontSize: 20, fontWeight: "bold" }}>Wymiana Rzeczy</Text>
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Login">
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="ItemDetails" component={ItemDetailsScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 

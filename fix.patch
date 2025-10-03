@@ -1,0 +1,93 @@
+diff --git a/package.json b/package.json
+index 3d2a111..7c42bdf 100644
+--- a/package.json
++++ b/package.json
+@@ -1,14 +1,25 @@
+ {
+   "name": "wymiana_nativewind",
+-  "version": "1.0.0",
++  "version": "1.0.1",
+   "main": "node_modules/expo/AppEntry.js",
+   "scripts": {
+-    "start": "expo start",
+-    "android": "expo start --android",
+-    "ios": "expo start --ios",
+-    "web": "expo start --web"
++    "start": "expo start -c",
++    "android": "expo run:android",
++    "ios": "expo run:ios",
++    "web": "expo start --web"
+   },
+   "dependencies": {
+-    "expo": "^48.0.0",
+-    "react": "18.2.0",
+-    "react-native": "0.71.8"
++    "expo": "^51.0.0",
++    "react": "18.2.0",
++    "react-native": "0.74.0",
++    "@react-navigation/native": "^6.1.17",
++    "@react-navigation/native-stack": "^6.10.1",
++    "react-native-safe-area-context": "4.8.2",
++    "react-native-screens": "3.29.0",
++    "nativewind": "^4.0.36",
++    "tailwindcss": "^3.3.5",
++    "autoprefixer": "^10.4.14"
+   }
+ }
+diff --git a/babel.config.js b/babel.config.js
+index 62b8541..ae235aa 100644
+--- a/babel.config.js
++++ b/babel.config.js
+@@ -1,6 +1,7 @@
+ module.exports = function (api) {
+   api.cache(true);
+   return {
+-    presets: ["babel-preset-expo"],
+-    plugins: ["nativewind/babel"],
++    presets: ["babel-preset-expo"],
++    plugins: ["nativewind/babel"]
+   };
+ };
+diff --git a/postcss.config.js b/postcss.config.js
+index 73f1c19..5e8e2ef 100644
+--- a/postcss.config.js
++++ b/postcss.config.js
+@@ -1,7 +1,6 @@
+ module.exports = {
+-  plugins: [
+-    require("tailwindcss"),
+-    require("autoprefixer"),
+-  ],
++  plugins: {
++    tailwindcss: {},
++    autoprefixer: {},
++  },
+ };
+diff --git a/App.js b/App.js
+index 99a77cc..da3f119 100644
+--- a/App.js
++++ b/App.js
+@@ -1,8 +1,14 @@
+ import React from "react";
+ import { NavigationContainer } from "@react-navigation/native";
+-import { createStackNavigator } from "@react-navigation/stack";
++import { createNativeStackNavigator } from "@react-navigation/native-stack";
+ 
+-import LoginScreen from "./screens/LoginScreen";
+-import ItemDetailScreen from "./screens/ItemDetailScreen";
++import LoginScreen from "./screens/LoginScreen";
++import ItemDetailsScreen from "./screens/ItemDetailsScreen";
+ 
+-const Stack = createStackNavigator();
++const Stack = createNativeStackNavigator();
+ 
+ export default function App() {
+   return (
+@@ -10,7 +16,7 @@
+       <Stack.Navigator initialRouteName="Login">
+         <Stack.Screen name="Login" component={LoginScreen} />
+-        <Stack.Screen name="ItemDetail" component={ItemDetailScreen} />
++        <Stack.Screen name="ItemDetails" component={ItemDetailsScreen} />
+       </Stack.Navigator>
+     </NavigationContainer>
+   );
